@@ -1,0 +1,1 @@
+Bu mənim AI 2026 inkişaf planımın ilk layihəsidir.
