@@ -2,7 +2,7 @@
 <html lang="az"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stikerli kofe sifarişi</title>
-<meta name="claude:search" content="Interactive demo in Azerbaijani of a coffee shop ordering system. A person orders a coffee on a phone, picks or draws a sticker, pays in a simulation, confirms the order on the cashier screen and watches a label printer produce the sticker. Pink and dark coffee colours, three devices joined by cables. Also known as a QR table ordering prototype or sticker printing mock-up.">
+<meta name="claude:search" content="Client presentation in Azerbaijani for a coffee shop ordering system with an interactive demo. A person orders on a phone, draws a sticker, pays in a simulation, watches the server log, confirms on the cashier screen and sees the label print; they can also cut the internet. Below are sections on server, payment fees with a calculator, equipment prices, schedule and open decisions. Pink and dark coffee colours. Also known as a QR ordering proposal or prototype.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffcbd5,#34121b);--ink:light-dark(#2b1510,#ffe9ec);--card:light-dark(#fff,#1f0d10);--soft:light-dark(#ffe9ed,#421a24);--line:light-dark(#d9a3ae,#74404d);--hot:light-dark(#d42a14,#ff6a50);--on:light-dark(#fff,#2b0a05);--dark:#2b1510}
@@ -20,7 +20,7 @@ button:disabled{opacity:.45;cursor:default}
 .main{background:var(--hot);color:var(--on);width:100%;min-height:52px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .small{font-size:14px}
-.stage{display:grid;grid-template-columns:330px 70px minmax(0,1fr) 70px 270px;align-items:center;padding-bottom:44px}
+.stage{display:grid;grid-template-columns:310px 34px 104px 34px minmax(0,1fr) 44px 226px;align-items:center;padding-bottom:26px}
 .name{font-weight:700;margin-bottom:10px;text-align:center}
 .phone{background:var(--dark);border-radius:42px;padding:11px;box-shadow:0 0 0 2px #6b4a42}
 #phone{background:var(--card);border-radius:32px;height:620px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;overflow:auto}
@@ -39,7 +39,7 @@ canvas{display:block;width:100%;background:#fff;border-radius:12px}
 .go i::after{animation:run .9s ease-in-out}
 @keyframes run{0%{left:0;opacity:1}90%{opacity:1}100%{left:calc(100% - 20px);opacity:0}}
 .screen{background:var(--dark);padding:12px;border-radius:18px}
-#till{background:var(--card);border-radius:8px;min-height:430px;padding:16px;display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start}
+#till{background:var(--card);border-radius:8px;min-height:430px;padding:14px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start}
 .stand{width:120px;height:32px;background:#1d0d09;margin:auto}.foot{width:220px;height:10px;border-radius:8px 8px 0 0;background:#1d0d09;margin:auto}
 .list{display:grid;gap:8px}.list button{text-align:left;font-size:15px;padding:9px}.list span{display:block;font-size:13px;font-weight:500}
 .job{display:grid;gap:12px}.job canvas{max-width:170px;border:1px solid var(--line)}
@@ -55,34 +55,100 @@ canvas{display:block;width:100%;background:#fff;border-radius:12px}
 .how li{border-top:3px solid #ff6a50;padding-top:14px}.how p{margin-top:8px}
 code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .cmd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px;background:#472720;padding:14px 16px;border-radius:12px}.cmd code{flex:1 1 300px}.cmd button{background:#ffcbd5;color:#2b1510}
-@media(max-width:1120px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}.stage>section{width:100%;max-width:640px}.stage>.ph{max-width:352px}.stage>.p3{max-width:290px}.wire{width:170px}.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){#till{grid-template-columns:minmax(0,1fr)}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.how ol{grid-template-columns:minmax(0,1fr)}}
+html{scroll-padding-top:16px}
+.scroll{display:flex;gap:4px;overflow-x:auto;margin-top:16px;margin-inline:-10px}.scroll a{flex:none;color:inherit;font-weight:600;padding:10px;min-height:44px;text-underline-offset:4px}
+a{color:inherit}a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.srv svg{display:block;width:100%}.srv .name{margin-bottom:8px}
+.off i{background:repeating-linear-gradient(90deg,var(--hot) 0 6px,transparent 6px 13px)!important}
+.live{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;padding-bottom:44px}
+#log{list-style:none;margin:8px 0 0;padding:0;font-size:15px}#log li{display:grid;grid-template-columns:74px minmax(0,1fr);padding:6px 0;border-top:1px solid var(--line)}#log time{font-variant-numeric:tabular-nums}
+.sec{padding-block:clamp(40px,5vw,68px)}.white{background:var(--card)}.hotb{background:var(--hot);color:var(--on)}
+.sec h2+p{max-width:64ch;margin-top:10px}.sec h3{margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:28px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.trio ul,.plain{margin:0;padding-left:19px}.trio li,.plain li{margin-block:6px}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 28%,transparent)}dt{font-weight:700}dd{margin:0}
+table{width:100%;border-collapse:collapse;margin-top:26px}th{text-align:left;font-size:14px;padding:8px 14px 8px 0}td{padding:13px 14px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}
+.tot td{border-top:3px solid var(--ink);font-weight:700;font-size:18px}.note{font-size:14px;margin-top:16px;max-width:80ch}
+.calc{display:grid;gap:16px}.calc label{display:grid;gap:6px;font-weight:600}.calc input{font:600 18px Figtree,system-ui,sans-serif;width:100%;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--on);background:var(--card);color:var(--ink)}
+.big{font:700 clamp(38px,5vw,56px)/1 Gabarito,Figtree,sans-serif}
+.gant{display:grid;gap:12px;margin-top:28px}.gant>div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}.gant b{display:block}.bar{background:var(--soft);border-radius:8px;height:38px}.bar span{display:flex;align-items:center;justify-content:center;height:100%;background:var(--dark);color:#ffe9ec;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap}.bar .hotb{background:var(--hot);color:var(--on)}
+@media(max-width:520px){.gant>div{grid-template-columns:minmax(0,1fr);gap:4px}dl div{grid-template-columns:minmax(0,1fr);gap:2px}.live{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1120px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}.stage>section{width:100%;max-width:640px}.stage>.ph{max-width:352px}.stage>.p3{max-width:290px}.wire{width:130px}.stage>.srv{max-width:120px}.how ol,.trio{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#till{grid-template-columns:minmax(0,1fr)}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.how ol,.trio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)!important}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-top:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:400;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <header class="wrap"><h1>Kofeni seç, stikerini çək, kassadan çıxsın</h1>
-<p>Telefonda sifariş verin, sonra kassada «Təsdiqlə» basın. Menyu və qiymətlər nümunədir, ödəniş real deyil.</p></header>
-<main class="wrap stage">
+<p>Telefonda sifariş verin, sonra kassada «Təsdiqlə» basın. Menyu və qiymətlər nümunədir, ödəniş real deyil.</p>
+<nav class="scroll" aria-label="Bölmələr"><a href="#demo">Demo</a><a href="#server">Server</a><a href="#odenis">Ödəniş</a><a href="#paneller">Panellər</a><a href="#cap">Çap</a><a href="#avadanliq">Avadanlıq</a><a href="#muddet">Müddət</a><a href="#qerarlar">Qərarlar</a></nav></header>
+<main id="demo"><div class="wrap stage">
 <section class="ph"><p class="name">Müştərinin telefonu</p><div class="phone"><div id="phone"></div></div></section>
-<div class="wire" id="w1">İnternet<i></i></div>
+<div class="wire" id="w1"><i></i></div>
+<section class="srv"><p class="name">Server</p><svg viewBox="0 0 104 150" role="img" aria-label="Server"><rect width="104" height="150" rx="12" fill="#2b1510"/><g fill="#5a372f"><rect x="10" y="12" width="84" height="36" rx="6"/><rect x="10" y="57" width="84" height="36" rx="6"/><rect x="10" y="102" width="84" height="36" rx="6"/></g><g fill="#ffcbd5"><circle cx="82" cy="30" r="4"/><circle cx="82" cy="75" r="4"/><circle cx="82" cy="120" r="4"/></g><g fill="#ffe9ec" font-family="Figtree,sans-serif" font-size="14" font-weight="600"><text x="18" y="35">Sayt</text><text x="18" y="80">Baza</text><text x="18" y="125">Stiker</text></g></svg></section>
+<div class="wire" id="w3"><i></i></div>
 <section><p class="name">Kassa kompüteri</p><div class="screen"><div id="till"></div></div><div class="stand"></div><div class="foot"></div></section>
 <div class="wire" id="w2">USB<i></i></div>
 <section class="p3"><p class="name">Xprinter XP-420B</p><div class="pr">
 <svg viewBox="0 0 270 170" role="img" aria-label="Etiket printeri"><path d="M34 14h202l22 60H12z" fill="#4c4341"/><path d="M34 14h202l4 10H30z" fill="#6a5e5b"/><rect x="8" y="70" width="254" height="92" rx="12" fill="#2a2322"/><rect x="8" y="70" width="254" height="10" rx="5" fill="#3b3230"/><rect x="28" y="126" width="214" height="14" rx="5" fill="#0c0908"/><circle cx="236" cy="99" r="8" fill="#584c49"/><circle cx="214" cy="99" r="4" fill="#ff6a50"/><path d="M22 162h32v8H22zM216 162h32v8h-32z" fill="#0c0908"/></svg>
 <div class="out" id="out"><canvas id="label" width="400" height="400" role="img" aria-label="Çap olunmuş stiker"></canvas></div></div><p class="stat" id="stat" aria-live="polite"></p></section>
-</main>
-<section class="how"><div class="wrap"><h2>Printer app-a necə bağlanır</h2><ol>
+</div><div class="wrap live"><div><h3>Server nə edir</h3><ol id="log" aria-live="polite"></ol></div><button id="net" aria-pressed="false">Kofe şopda interneti kəs</button></div></main>
+<section class="how" id="server"><div class="wrap"><h2>Server sistemin mərkəzidir</h2><p style="max-width:64ch;margin-top:10px">Kofe şopda deyil, data mərkəzdə icarəyə götürülən virtual serverdir (VPS). Telefon və kassa bir-biri ilə yalnız onun vasitəsilə danışır.</p>
+<div class="two"><div><h3>Parametrlər</h3><dl>
+<div><dt>Güc</dt><dd>2 prosessor, 4 GB yaddaş, 40–50 GB disk. Bir kofe şop üçün kifayətdir.</dd></div>
+<div><dt>Stiker yaddaşı</dt><dd>Bir stiker ən çox 20 KB. Gündə 200 sifariş ildə təxminən 1,5 GB edir.</dd></div>
+<div><dt>Təhlükəsizlik</dt><dd>HTTPS, firewall, hər işçiyə ayrıca giriş, müntəzəm yeniləmə.</dd></div>
+<div><dt>Ehtiyat nüsxə</dt><dd>Hər gecə avtomatik, serverdən kənar yerdə saxlanılır.</dd></div>
+<div><dt>Nəzarət</dt><dd>Sayt dayansa, texniki dəstəyə dərhal xəbərdarlıq gedir.</dd></div>
+<div><dt>Kimin adına</dt><dd>Server, domen və ödəniş hesabı sizin adınıza açılır.</dd></div>
+<div><dt>Xərc</dt><dd>Ayda 14–60 AZN, provayderdən asılıdır.</dd></div></dl></div>
+<div><h3>Bir şey dayansa nə olur</h3><dl>
+<div><dt>Kofe şopda internet kəsilir</dt><dd>Müştəri öz mobil interneti ilə sifariş verə bilir. Sifariş serverdə gözləyir, bağlantı qayıdanda kassaya düşür. Yuxarıdakı düymə ilə sınayın.</dd></div>
+<div><dt>Etiket bitir</dt><dd>Kassir rulonu dəyişir və «Yenidən çap et» basır.</dd></div>
+<div><dt>Kassa kompüteri sönür</dt><dd>Sifarişlər itmir. Kassa səhifəsi başqa kompüterdə də açılır, çap üçün printer ora qoşulur.</dd></div>
+<div><dt>Server dayanır</dt><dd>QR sifariş müvəqqəti işləmir, kassada adi qaydada sifariş götürülür. Məlumat ehtiyat nüsxədən bərpa olunur.</dd></div>
+<div><dt>İşıq kəsilir</dt><dd>UPS kassanı və routeri bir müddət saxlayır. UPS-in gücü printerə görə seçilir.</dd></div></dl></div></div></div></section>
+<section class="sec hotb" id="odenis"><div class="wrap"><h2>Kart məlumatı bizim serverə düşmür</h2><p>Müştəri kartını ödəniş provayderinin qorunan səhifəsində daxil edir. Server yalnız «ödənildi» cavabını alır və sifarişi bundan sonra kassaya göndərir.</p>
+<div class="two"><dl>
+<div><dt>Komissiya</dt><dd>Epoint şərtlərinə görə kartla 3%, Apple Pay və Google Pay ilə 3,5%.</dd></div>
+<div><dt>Müqavilə</dt><dd>Provayderlə sizin biznesin adına bağlanır, pul birbaşa sizin hesabınıza gəlir.</dd></div>
+<div><dt>Geri qaytarma</dt><dd>Kassir sifarişi rədd edəndə qaytarma başlayır. Pulun karta düşmə vaxtı bankdan asılıdır.</dd></div>
+<div><dt>Fiskal çek</dt><dd>Kassa aparatı inteqrasiyanı dəstəkləyirsə avtomatik, dəstəkləmirsə kassir əl ilə vurur. Qaydanı mühasiblə dəqiqləşdirin.</dd></div></dl>
+<div class="calc"><h3>Aylıq komissiyanı hesablayın</h3><label for="cn">Gündə onlayn sifariş<input id="cn" type="number" inputmode="numeric" min="0" max="5000" value="100"></label><label for="cp">Orta çek, AZN<input id="cp" type="number" inputmode="decimal" min="0" max="1000" step="0.1" value="6.6"></label><p aria-live="polite"><span class="big" id="c3"></span><br><span id="ct"></span></p></div></div></div></section>
+<section class="sec white" id="paneller"><div class="wrap"><h2>Bir sayt, üç ayrı ekran</h2><p>Müştəri heç nə yükləmir. Masadakı QR-ı telefon kamerası ilə oxudur və sayt brauzerdə açılır.</p><div class="trio">
+<div><h3>Müştəri</h3><ul><li>Hər masanın öz QR kodu, sifarişdə masa nömrəsi</li><li>Ölçü, süd, sirop və əlavələr, qiymət dərhal hesablanır</li><li>Hazır stiker və ya barmaqla çəkmə</li><li>Onlayn ödəniş</li><li>Sifarişin vəziyyəti: gözləyir, hazırlanır, rədd edildi</li></ul></div>
+<div><h3>Kassir</h3><ul><li>Yeni sifariş səslə bildirilir</li><li>Stiker çapdan əvvəl görünür, uyğunsuz şəkil çap olunmur</li><li>«Təsdiqlə», «Rədd et», «Yenidən çap et»</li><li>Bitən məhsulu bir toxunuşla menyudan gizlətmək</li></ul></div>
+<div><h3>Sahibkar</h3><ul><li>Menyu, qiymət və əlavələri özünüz dəyişirsiniz</li><li>Hazır stikerləri yükləyirsiniz</li><li>Gündəlik satış və ən çox alınan məhsullar</li><li>İşçilərin girişləri</li><li>Masalar və QR kodlar</li></ul></div></div></div></section>
+<section class="how" id="cap"><div class="wrap"><h2>Printer sayta necə bağlanır</h2><ol>
 <li><h3>Telefon göndərir</h3><p>Stiker şəkil kimi, sifarişlə birlikdə serverə gedir.</p></li>
 <li><h3>Kassa alır</h3><p>Kassa səhifəsi Chrome-da açıq qalır və yeni sifarişi dərhal göstərir.</p></li>
-<li><h3>Kassir təsdiqləyir</h3><p>Düymə <code>window.print()</code> çağırır. Çap pəncərəsi açılmır.</p></li>
-<li><h3>Printer çap edir</h3><p>50×50 mm etiket, 400×400 nöqtə, ağ-qara. Printer Windows-da əsas printer seçilir.</p></li></ol>
+<li><h3>Kassir təsdiqləyir</h3><p>Düymə çapı başladır. Çap pəncərəsi açılmır, stiker birbaşa çıxır.</p></li>
+<li><h3>Printer çap edir</h3><p>50×50 mm etiket, 400×400 nöqtə, ağ-qara. Kompüterə USB ilə qoşulur.</p></li></ol>
 <div class="cmd"><code id="cmd">chrome.exe --kiosk-printing https://sizin-sayt.az/kassa</code><button id="copy">Kopyala</button></div></div></section>
+<section class="sec" id="avadanliq"><div class="wrap"><h2>Avadanlıq təxminən 1 000–2 000 AZN tutur</h2><table class="stack"><thead><tr><th>Avadanlıq</th><th>Nə üçün</th><th>Qiymət, AZN</th></tr></thead><tbody>
+<tr><td>Xprinter XP-420B</td><td>Stiker çapı, ağ-qara, USB</td><td>136</td></tr>
+<tr><td>Onlayn kassa aparatı</td><td>Fiskal çek. Vergi qeydiyyatını və inteqrasiyanı satıcıdan soruşun</td><td>229–750</td></tr>
+<tr><td>Mini-kompüter və ekran</td><td>Kassa səhifəsi burada açılır</td><td>400–700*</td></tr>
+<tr><td>Router və UPS</td><td>Sabit internet, qısa işıq kəsintisi</td><td>150–250*</td></tr>
+<tr><td>Etiketlər və QR lövhələri</td><td>İlk rulonlar və masa lövhələri</td><td>50–120*</td></tr>
+<tr class="tot"><td>Cəmi</td><td>Server, domen və proqram daxil deyil</td><td>965–1 956</td></tr></tbody></table>
+<p class="note">* Təxmini qiymətdir, qalanları dekabr 2026-da satıcı elanlarından götürülüb. Alışdan əvvəl dəqiqləşdirilməlidir. Termal etiket istidən qarala bilər, ona görə stiker karton tutacağa yapışdırılır.</p>
+<p class="note">Mənbələr: <a href="https://mal.al/kompyuternaya-tekhnika/termalnyj-printer/printer-ehtiketok-xprinter-xp-420b">Xprinter</a>, <a href="https://lalafo.az/azerbaijan/kassa-avadanligi/onlayn-kassalar">kassa elanları</a>, <a href="https://maqazin.az/kassa-aparati">kassa qiymətləri</a>, <a href="https://buludhost.az/services/vps-serverler">VPS 1</a>, <a href="https://icode.az/services/vps-standart">VPS 2</a>, <a href="https://epoint.az/en/terms">Epoint şərtləri</a>, <a href="https://www.cdw.com/product/epson-colorworks-cw-c4000-label-printer-color-ink-jet/6855933">rəngli Epson</a></p></div></section>
+<section class="sec white" id="muddet"><div class="wrap"><h2>10 iş günü, hazırlıq bitəndən sonra</h2><p>Hesab ödəniş müqaviləsi imzalanan, printer və menyu hazır olan gündən başlayır.</p><div class="gant" id="gant"></div></div></section>
+<section class="sec" id="qerarlar"><div class="wrap"><h2>Başlamaq üçün sizdən bu qərarlar lazımdır</h2><table class="stack"><thead><tr><th>Sual</th><th>Sadə seçim</th><th>Geniş seçim</th></tr></thead><tbody>
+<tr><td>Stikerin rəngi</td><td>Ağ-qara, printer 136 AZN</td><td>Rəngli, Epson CW-C4000 təxminən 4 250 AZN, üstəgəl çatdırılma və mürəkkəb</td></tr>
+<tr><td>Kassa proqramı</td><td>Sifariş ayrıca ekranda görünür</td><td>Sifariş kassa proqramına avtomatik düşür. Proqramın API-si olmalıdır, ayrıca qiymətləndirilir</td></tr>
+<tr><td>Ödəniş üsulu</td><td>Yalnız onlayn</td><td>Onlayn və ya kassada. Kassada ödənilən sifarişi kassir əl ilə təsdiqləyir</td></tr>
+<tr><td>Dillər</td><td>Azərbaycan dili</td><td>Rus və ingilis dilləri də, menyunun tərcüməsi lazımdır</td></tr>
+<tr><td>Stikerlərin saxlanması</td><td>30 gündən sonra silinir</td><td>Müştərinin razılığı ilə qalereyada qalır</td></tr></tbody></table>
+<h3 style="margin-top:34px">Sizdən alacağımız materiallar</h3><ul class="plain"><li>Menyu: adlar, ölçülər, qiymətlər, əlavələr</li><li>Loqo, rənglər və hazır stikerlərin şəkilləri</li><li>Masaların sayı və zalın planı</li><li>Kassa aparatının və proqramının adı</li><li>Ödəniş provayderi ilə müqavilə üçün biznes sənədləri</li></ul></div></section>
 <script>
 {
 const $=i=>document.getElementById(i),man=q=>(q/100).toFixed(2).replace('.',',')+' ₼';
 const drinks=[['Latte',500],['Kapuçino',480],['Flat white',520],['Amerikano',350]],sizes=[['Kiçik',0],['Orta',80],['Böyük',150]],milks=[['Adi süd',0],['Yulaf südü',120]],adds=[['Fındıq siropu',80],['Karamel',80],['Əlavə espresso',100]];
 const pre=[['Ürək','M50 84C8 56 14 20 36 20q10 0 14 12q4-12 14-12c22 0 28 36-14 64z'],['Pişik','M22 46V16l18 14h20l18-14v30q4 38-28 38T22 46zM38 50v5M62 50v5M46 64l4 4 4-4M50 68v5M12 58l16 3M12 72l16-3M88 58l-16 3M88 72l-16-3'],['Fincan','M20 42h48v20q0 20-24 20T20 62zM68 48h8q10 0 10 9t-10 9h-9M34 32q-6-7 0-14M50 32q-6-7 0-14'],['Gülüş','M50 14a36 36 0 1 0 .1 0M36 40v6M64 40v6M32 60q18 18 36 0'],['Ulduz','M50 12l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z'],['Ay','M62 14A36 36 0 1 0 84 64 30 30 0 0 1 62 14zM76 22v14M69 29h14']];
 const demoS=[[[66,28],[58,19],[44,18],[34,26],[36,39],[50,47],[63,55],[66,68],[56,80],[42,81],[31,72]],[[78,20],[84,14],[89,21],[78,33],[68,20],[73,14],[78,20]]];
-let S={step:0,drink:0,size:1,milk:0,add:[0],tab:1,pre:0,ink:demoS,pen:6,next:104,mine:0,sel:103,printed:102,orders:[{id:102,table:2,items:['Amerikano, kiçik'],sum:350,art:{p:0},st:1},{id:103,table:7,items:['Kapuçino, orta','Karamel'],sum:640,art:{p:1},st:0}]};
+let S={step:0,drink:0,size:1,milk:0,add:[0],tab:1,pre:0,ink:demoS,pen:6,next:104,mine:0,sel:103,printed:102,off:0,cn:100,cp:6.6,log:[['','№ 103 ödənildi və kassaya göndərildi'],['','№ 102 təsdiqləndi, stiker çapa verildi']],orders:[{id:102,table:2,items:['Amerikano, kiçik'],sum:350,art:{p:0},st:1},{id:103,table:7,items:['Kapuçino, orta','Karamel'],sum:640,art:{p:1},st:0}]};
 const art=()=>S.tab?{s:S.ink}:{p:S.pre};
 const paint=(c,a,o)=>{const x=c.getContext('2d'),w=c.width;x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,w,w);
  const k=w/100*(o?.8:1);x.setTransform(k,0,0,k,o?w*.1:0,o?w*.02:0);x.strokeStyle=x.fillStyle='#000';x.lineCap=x.lineJoin='round';
@@ -103,10 +169,13 @@ const phone=()=>{const f=[
  if($('pad')){paint($('pad'),{s:S.ink});bind($('pad'))}
  document.querySelectorAll('[data-p]').forEach(c=>paint(c,{p:+c.dataset.p}));
  if($('prev'))paint($('prev'),art());if($('mineC'))paint($('mineC'),get(S.mine).art,get(S.mine))};
+const note=t=>{S.log=[[new Date().toTimeString().slice(0,8),t],...S.log].slice(0,5)};
 const till=()=>{const o=get(S.sel),st=['Gözləyir','Təsdiqləndi','Rədd edildi'];
- $('till').innerHTML=`<div class="list">${[...S.orders].reverse().slice(0,6).map(q=>`<button id="o${q.id}" data-a="sel" data-v="${q.id}" aria-pressed="${q.id==S.sel}">№ ${q.id}<span>${st[q.st]}</span></button>`).join('')}</div><div class="job"><h3>№ ${o.id}, masa ${o.table}</h3><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul><p>${o.st==2?'Qaytarıldı':'Onlayn ödənilib'}: <b>${man(o.sum)}</b></p><canvas id="jobC" width="400" height="400" aria-label="Çap olunacaq stiker"></canvas>${o.st==0?`<div class="row"><button class="main" style="flex:2 1 130px;width:auto" id="ok" data-a="ok">Təsdiqlə</button><button id="no" data-a="no" style="flex:1 1 120px">Rədd et, pulu qaytar</button></div>`:o.st==1?`<div class="row"><button id="re" data-a="re">Yenidən çap et</button></div>`:''}</div>`;
+ $('till').innerHTML=`<div class="list">${S.orders.filter(q=>!q.held).reverse().slice(0,6).map(q=>`<button id="o${q.id}" data-a="sel" data-v="${q.id}" aria-pressed="${q.id==S.sel}">№ ${q.id}<span>${st[q.st]}</span></button>`).join('')}${S.off?'<p class="small" role="status"><b>İnternet yoxdur.</b> Yeni sifarişlər serverdə gözləyir.</p>':''}</div><div class="job"><h3>№ ${o.id}, masa ${o.table}</h3><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul><p>${o.st==2?'Qaytarıldı':'Onlayn ödənilib'}: <b>${man(o.sum)}</b></p><canvas id="jobC" width="400" height="400" aria-label="Çap olunacaq stiker"></canvas>${o.st==0?`<div class="row"><button class="main" style="flex:2 1 130px;width:auto" id="ok" data-a="ok" ${S.off?"disabled":""}>Təsdiqlə</button><button id="no" data-a="no" ${S.off?"disabled":""} style="flex:1 1 120px">Rədd et, pulu qaytar</button></div>`:o.st==1?`<div class="row"><button id="re" data-a="re">Yenidən çap et</button></div>`:''}</div>`;
  paint($('jobC'),o.art,o)};
-const draw=()=>{const f=document.activeElement?.id;phone();till();if(f)$(f)?.focus({preventScroll:true})};
+const calc=()=>{const n=Math.max(0,+S.cn||0),p=Math.max(0,+S.cp||0),t=n*p*30,f=v=>Math.round(v).toLocaleString('de-DE').replace(/\./g,' ')+' AZN';$('c3').textContent=f(t*.03);$('ct').textContent='kartla, '+f(t)+' aylıq dövriyyədən (30 gün). Hamısı Apple Pay və ya Google Pay olsa, '+f(t*.035)+'.'};
+const draw=()=>{const f=document.activeElement?.id;phone();till();
+ $('log').innerHTML=S.log.map(([t,x])=>`<li><time>${t||'əvvəl'}</time><span>${x}</span></li>`).join('');$('w3').classList.toggle('off',!!S.off);$('net').textContent=S.off?'İnterneti qaytar':'Kofe şopda interneti kəs';$('net').setAttribute('aria-pressed',!!S.off);if(f)$(f)?.focus({preventScroll:true})};
 const pulse=(id,c)=>{const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const print=(o,quiet)=>{S.printed=o.id;paint($('label'),o.art,o);$('stat').textContent='№ '+o.id+' çap olundu';if(!quiet){pulse('w2','go');pulse('out','feed')}};
 const bind=c=>{let cur=0;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100].map(v=>+Math.max(0,Math.min(100,v)).toFixed(1))};
@@ -114,11 +183,15 @@ const bind=c=>{let cur=0;const pt=e=>{const r=c.getBoundingClientRect();return[(
  c.onpointermove=e=>{if(!cur)return;cur.p.push(pt(e));paint(c,{s:S.ink})};
  c.onpointerup=c.onpointercancel=()=>{if(cur){cur=0;draw()}}};
 const act={undo(){S.ink=S.ink.slice(0,-1)},clear(){S.ink=[]},add(v){S.add=S.add.includes(v)?S.add.filter(i=>i!=v):[...S.add,v].sort()},
- pay(){const o={id:S.next++,table:4,items:[drinks[S.drink][0]+', '+sizes[S.size][0].toLowerCase(),...(S.milk?['Yulaf südü']:[]),...S.add.map(i=>adds[i][0])],sum:total(),art:art(),st:0};S.orders.push(o);S.mine=S.sel=o.id;S.step=3;pulse('w1','go')},
- ok(){const o=get(S.sel);o.st=1;print(o)},re(){print(get(S.sel))},no(){get(S.sel).st=2},again(){S.step=0;S.ink=[]}};
+ pay(){const o={id:S.next++,table:4,items:[drinks[S.drink][0]+', '+sizes[S.size][0].toLowerCase(),...(S.milk?['Yulaf südü']:[]),...S.add.map(i=>adds[i][0])],sum:total(),art:art(),st:0};S.orders.push(o);S.mine=o.id;S.step=3;pulse('w1','go');note('№ '+o.id+' ödənildi, sifariş və stiker bazaya yazıldı');if(S.off){o.held=1;note('Kassa ilə əlaqə yoxdur, № '+o.id+' növbədə gözləyir')}else{S.sel=o.id;pulse('w3','go');note('№ '+o.id+' kassaya göndərildi')}},
+ ok(){const o=get(S.sel);o.st=1;note('№ '+o.id+' təsdiqləndi, stiker çapa verildi');print(o)},re(){note('№ '+S.sel+' yenidən çapa verildi');print(get(S.sel))},no(){get(S.sel).st=2;note('№ '+S.sel+' rədd edildi, geri qaytarma başladı')},again(){S.step=0;S.ink=[]}};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=+b.dataset.v;const was=S.step;act[a]?act[a](v):S[a]=v;draw();if(S.step!=was)$('phone').scrollTop=0});
+$('net').onclick=()=>{S.off=S.off?0:1;if(S.off)note('Kassa ilə əlaqə kəsildi');else{const h=S.orders.filter(o=>o.held);h.forEach(o=>{delete o.held;S.sel=o.id});note('Əlaqə qayıtdı, '+(h.length?h.length+' sifariş kassaya göndərildi':'gözləyən sifariş yoxdur'));if(h.length)pulse('w3','go')}draw()};
+for(const i of['cn','cp'])$(i).oninput=e=>{S[i]=e.target.value;calc()};
+$('gant').innerHTML=[['Sayt, menyu, stiker, panellər',1,4],['Printer və real çap testi',5,6],['Ödənişin qoşulması və testi',7,7],['Kofe şopda sınaq və düzəliş',8,10,1]].map(([n,a,b,h])=>`<div><b>${n}</b><div class="bar"><span class="${h?'hotb':''}" style="margin-left:${(a-1)*10}%;width:${(b-a+1)*10}%">${a==b?'Gün '+a:'Gün '+a+'–'+b}</span></div></div>`).join('');
+for(const t of document.querySelectorAll('.stack'))for(const x of t.tBodies[0].rows)[...x.cells].forEach((c,i)=>c.dataset.l=t.rows[0].cells[i].textContent);
 $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('cmd').textContent);b.textContent='Kopyalandı'}catch{getSelection().selectAllChildren($('cmd'));b.textContent='Seçildi'}};
-const start=d=>{if(d?.orders)S=d;draw();print(get(S.printed),1)};
+const start=d=>{if(d?.orders)S={...S,...d};$('cn').value=S.cn;$('cp').value=S.cp;calc();draw();print(get(S.printed),1)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 document.fonts?.ready.then(()=>{till();print(get(S.printed),1)});
 }
