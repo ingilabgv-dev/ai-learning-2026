@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stikerli kofe sifarişi</title>
+<meta name="claude:search" content="Interactive demo in Azerbaijani of a coffee shop ordering system. A person orders a coffee on a phone, picks or draws a sticker, pays in a simulation, confirms the order on the cashier screen and watches a label printer produce the sticker. Pink and dark coffee colours, three devices joined by cables. Also known as a QR table ordering prototype or sticker printing mock-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcbd5,#34121b);--ink:light-dark(#2b1510,#ffe9ec);--card:light-dark(#fff,#1f0d10);--soft:light-dark(#ffe9ed,#421a24);--line:light-dark(#d9a3ae,#74404d);--hot:light-dark(#d42a14,#ff6a50);--on:light-dark(#fff,#2b0a05);--dark:#2b1510}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);text-wrap:balance}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:22px}p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-block:28px 22px}header p{max-width:62ch;margin-top:10px}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:var(--soft);border:2px solid transparent;border-radius:12px;min-height:44px;padding:9px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+button:disabled{opacity:.45;cursor:default}
+.main{background:var(--hot);color:var(--on);width:100%;min-height:52px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:14px}
+.stage{display:grid;grid-template-columns:330px 70px minmax(0,1fr) 70px 270px;align-items:center;padding-bottom:44px}
+.name{font-weight:700;margin-bottom:10px;text-align:center}
+.phone{background:var(--dark);border-radius:42px;padding:11px;box-shadow:0 0 0 2px #6b4a42}
+#phone{background:var(--card);border-radius:32px;height:620px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.drinks{display:grid;gap:6px}.drinks button{display:flex;justify-content:space-between;width:100%;text-align:left}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:6px;font-size:14px}
+fieldset button{font-size:14px;padding:8px 11px}
+.push{margin-top:auto;display:grid;gap:8px;position:sticky;bottom:-16px;background:var(--card);padding-block:10px 16px;margin-bottom:-16px}
+canvas{display:block;width:100%;background:#fff;border-radius:12px}
+#pad{touch-action:none;cursor:crosshair;border:2px dashed #b98a94}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.six button{padding:5px}
+.sum{display:flex;justify-content:space-between;gap:10px;padding-block:9px;border-bottom:1px solid var(--line)}
+.wire{text-align:center;font-size:13px;font-weight:600;position:relative}
+.wire i{display:block;height:6px;background:var(--dark);margin-top:6px;position:relative}
+:root[data-theme=dark] .wire i{background:#a56c7b}
+.wire i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--hot);top:-7px;left:0;opacity:0}
+.go i::after{animation:run .9s ease-in-out}
+@keyframes run{0%{left:0;opacity:1}90%{opacity:1}100%{left:calc(100% - 20px);opacity:0}}
+.screen{background:var(--dark);padding:12px;border-radius:18px}
+#till{background:var(--card);border-radius:8px;min-height:430px;padding:16px;display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start}
+.stand{width:120px;height:32px;background:#1d0d09;margin:auto}.foot{width:220px;height:10px;border-radius:8px 8px 0 0;background:#1d0d09;margin:auto}
+.list{display:grid;gap:8px}.list button{text-align:left;font-size:15px;padding:9px}.list span{display:block;font-size:13px;font-weight:500}
+.job{display:grid;gap:12px}.job canvas{max-width:170px;border:1px solid var(--line)}
+.job ul{margin:0;padding-left:18px}
+.pr{position:relative}.pr svg{display:block;width:100%;position:relative;z-index:1}
+.out{height:235px;overflow:hidden;width:72%;margin:-34px auto 0;position:relative;z-index:2}
+.out canvas{border-radius:0 0 6px 6px;box-shadow:0 1px 0 #cbb}
+.feed canvas{animation:feed 1.5s steps(22)}
+@keyframes feed{from{transform:translateY(-101%)}to{transform:none}}
+.stat{text-align:center;min-height:48px;font-weight:600;margin-top:8px}
+.how{background:var(--dark);color:#ffe9ec;padding-block:44px}
+.how ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.how li{border-top:3px solid #ff6a50;padding-top:14px}.how p{margin-top:8px}
+code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.cmd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px;background:#472720;padding:14px 16px;border-radius:12px}.cmd code{flex:1 1 300px}.cmd button{background:#ffcbd5;color:#2b1510}
+@media(max-width:1120px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}.stage>section{width:100%;max-width:640px}.stage>.ph{max-width:352px}.stage>.p3{max-width:290px}.wire{width:170px}.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#till{grid-template-columns:minmax(0,1fr)}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.how ol{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header class="wrap"><h1>Kofeni seç, stikerini çək, kassadan çıxsın</h1>
+<p>Telefonda sifariş verin, sonra kassada «Təsdiqlə» basın. Menyu və qiymətlər nümunədir, ödəniş real deyil.</p></header>
+<main class="wrap stage">
+<section class="ph"><p class="name">Müştərinin telefonu</p><div class="phone"><div id="phone"></div></div></section>
+<div class="wire" id="w1">İnternet<i></i></div>
+<section><p class="name">Kassa kompüteri</p><div class="screen"><div id="till"></div></div><div class="stand"></div><div class="foot"></div></section>
+<div class="wire" id="w2">USB<i></i></div>
+<section class="p3"><p class="name">Xprinter XP-420B</p><div class="pr">
+<svg viewBox="0 0 270 170" role="img" aria-label="Etiket printeri"><path d="M34 14h202l22 60H12z" fill="#4c4341"/><path d="M34 14h202l4 10H30z" fill="#6a5e5b"/><rect x="8" y="70" width="254" height="92" rx="12" fill="#2a2322"/><rect x="8" y="70" width="254" height="10" rx="5" fill="#3b3230"/><rect x="28" y="126" width="214" height="14" rx="5" fill="#0c0908"/><circle cx="236" cy="99" r="8" fill="#584c49"/><circle cx="214" cy="99" r="4" fill="#ff6a50"/><path d="M22 162h32v8H22zM216 162h32v8h-32z" fill="#0c0908"/></svg>
+<div class="out" id="out"><canvas id="label" width="400" height="400" role="img" aria-label="Çap olunmuş stiker"></canvas></div></div><p class="stat" id="stat" aria-live="polite"></p></section>
+</main>
+<section class="how"><div class="wrap"><h2>Printer app-a necə bağlanır</h2><ol>
+<li><h3>Telefon göndərir</h3><p>Stiker şəkil kimi, sifarişlə birlikdə serverə gedir.</p></li>
+<li><h3>Kassa alır</h3><p>Kassa səhifəsi Chrome-da açıq qalır və yeni sifarişi dərhal göstərir.</p></li>
+<li><h3>Kassir təsdiqləyir</h3><p>Düymə <code>window.print()</code> çağırır. Çap pəncərəsi açılmır.</p></li>
+<li><h3>Printer çap edir</h3><p>50×50 mm etiket, 400×400 nöqtə, ağ-qara. Printer Windows-da əsas printer seçilir.</p></li></ol>
+<div class="cmd"><code id="cmd">chrome.exe --kiosk-printing https://sizin-sayt.az/kassa</code><button id="copy">Kopyala</button></div></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),man=q=>(q/100).toFixed(2).replace('.',',')+' ₼';
+const drinks=[['Latte',500],['Kapuçino',480],['Flat white',520],['Amerikano',350]],sizes=[['Kiçik',0],['Orta',80],['Böyük',150]],milks=[['Adi süd',0],['Yulaf südü',120]],adds=[['Fındıq siropu',80],['Karamel',80],['Əlavə espresso',100]];
+const pre=[['Ürək','M50 84C8 56 14 20 36 20q10 0 14 12q4-12 14-12c22 0 28 36-14 64z'],['Pişik','M22 46V16l18 14h20l18-14v30q4 38-28 38T22 46zM38 50v5M62 50v5M46 64l4 4 4-4M50 68v5M12 58l16 3M12 72l16-3M88 58l-16 3M88 72l-16-3'],['Fincan','M20 42h48v20q0 20-24 20T20 62zM68 48h8q10 0 10 9t-10 9h-9M34 32q-6-7 0-14M50 32q-6-7 0-14'],['Gülüş','M50 14a36 36 0 1 0 .1 0M36 40v6M64 40v6M32 60q18 18 36 0'],['Ulduz','M50 12l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z'],['Ay','M62 14A36 36 0 1 0 84 64 30 30 0 0 1 62 14zM76 22v14M69 29h14']];
+const demoS=[[[66,28],[58,19],[44,18],[34,26],[36,39],[50,47],[63,55],[66,68],[56,80],[42,81],[31,72]],[[78,20],[84,14],[89,21],[78,33],[68,20],[73,14],[78,20]]];
+let S={step:0,drink:0,size:1,milk:0,add:[0],tab:1,pre:0,ink:demoS,pen:6,next:104,mine:0,sel:103,printed:102,orders:[{id:102,table:2,items:['Amerikano, kiçik'],sum:350,art:{p:0},st:1},{id:103,table:7,items:['Kapuçino, orta','Karamel'],sum:640,art:{p:1},st:0}]};
+const art=()=>S.tab?{s:S.ink}:{p:S.pre};
+const paint=(c,a,o)=>{const x=c.getContext('2d'),w=c.width;x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,w,w);
+ const k=w/100*(o?.8:1);x.setTransform(k,0,0,k,o?w*.1:0,o?w*.02:0);x.strokeStyle=x.fillStyle='#000';x.lineCap=x.lineJoin='round';
+ if(a.s)for(const s of a.s){const p=s.p||s;x.lineWidth=s.w||6;x.beginPath();x.moveTo(...p[0]);if(p.length<2)x.lineTo(p[0][0]+.1,p[0][1]);for(let i=1;i<p.length-1;i++)x.quadraticCurveTo(...p[i],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);if(p.length>1)x.lineTo(...p[p.length-1]);x.stroke()}
+ else{x.lineWidth=4.5;x.stroke(new Path2D(pre[a.p][1]))}
+ x.setTransform(1,0,0,1,0,0);
+ if(o){x.font='700 '+w*.085+'px Figtree,sans-serif';x.textAlign='center';x.fillText('№ '+o.id+'  ·  Masa '+o.table,w/2,w*.94);
+  const d=x.getImageData(0,0,w,w);for(let i=0;i<d.data.length;i+=4){const v=d.data[i]>140?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v}x.putImageData(d,0,0)}};
+const total=()=>drinks[S.drink][1]+sizes[S.size][1]+milks[S.milk][1]+S.add.reduce((t,i)=>t+adds[i][1],0);
+const get=id=>S.orders.find(o=>o.id===id);
+const chips=(k,l)=>l.map(([n,p],i)=>`<button id="${k}${i}" data-a="${k}" data-v="${i}" aria-pressed="${k=='add'?S.add.includes(i):S[k]==i}">${n}${p?' +'+man(p):''}</button>`).join('');
+const phone=()=>{const f=[
+()=>`<h3>Masa 4, nə içirsiniz?</h3><div class="drinks">${drinks.map(([n,p],i)=>`<button id="drink${i}" data-a="drink" data-v="${i}" aria-pressed="${S.drink==i}"><span>${n}</span><span>${man(p)}</span></button>`).join('')}</div><fieldset><legend>Ölçü</legend><div class="row">${chips('size',sizes)}</div></fieldset><fieldset><legend>Süd</legend><div class="row">${chips('milk',milks)}</div></fieldset><fieldset><legend>Əlavələr</legend><div class="row">${chips('add',adds)}</div></fieldset><div class="push"><button class="main" id="n0" data-a="step" data-v="1">Stiker seç · ${man(total())}</button></div>`,
+()=>`<h3>Stikeriniz</h3><div class="row"><button id="tab1" data-a="tab" data-v="1" aria-pressed="${S.tab==1}">Özüm çəkim</button><button id="tab0" data-a="tab" data-v="0" aria-pressed="${S.tab==0}">Hazır stiker</button></div>${S.tab?`<canvas id="pad" width="560" height="560" aria-label="Barmaqla və ya siçanla çəkmə sahəsi"></canvas><div class="row"><button id="pen4" data-a="pen" data-v="4" aria-pressed="${S.pen==4}">Nazik</button><button id="pen8" data-a="pen" data-v="8" aria-pressed="${S.pen!=4}">Qalın</button><button id="undo" data-a="undo" ${S.ink.length?'':'disabled'}>Geri al</button><button id="clear" data-a="clear" ${S.ink.length?'':'disabled'}>Təmizlə</button></div>`:`<div class="six">${pre.map(([n],i)=>`<button id="pre${i}" data-a="pre" data-v="${i}" aria-pressed="${S.pre==i}"><canvas width="160" height="160" data-p="${i}"></canvas><span class="small">${n}</span></button>`).join('')}</div>`}<div class="push"><button class="main" id="n1" data-a="step" data-v="2" ${S.tab&&!S.ink.length?'disabled':''}>Ödənişə keç</button><button id="b1" data-a="step" data-v="0">Geri</button></div>`,
+()=>`<h3>Ödəniş</h3><div><p class="sum"><span>${drinks[S.drink][0]}, ${sizes[S.size][0].toLowerCase()}</span><b>${man(drinks[S.drink][1]+sizes[S.size][1])}</b></p>${S.milk?`<p class="sum"><span>Yulaf südü</span><b>${man(120)}</b></p>`:''}${S.add.map(i=>`<p class="sum"><span>${adds[i][0]}</span><b>${man(adds[i][1])}</b></p>`).join('')}<p class="sum"><b>Cəmi</b><b>${man(total())}</b></p></div><canvas id="prev" width="400" height="400" style="max-width:190px;margin:auto;border:1px solid var(--line)" aria-label="Seçilmiş stiker"></canvas><div class="push"><button class="main" id="pay" data-a="pay">${man(total())} ödə (demo)</button><button id="b2" data-a="step" data-v="1">Geri</button></div>`,
+()=>{const o=get(S.mine);return`<h3>${['Ödəniş alındı','Kofeniz hazırlanır','Sifariş rədd edildi'][o.st]}</h3><p>${['Sifariş №'+o.id+' kassadadır. Təsdiq gözlənilir.','Kassir təsdiqlədi, stikeriniz çap olundu.',man(o.sum)+' kartınıza qaytarılır.'][o.st]}</p><canvas id="mineC" width="400" height="400" style="border:1px solid var(--line)" aria-label="Stikeriniz"></canvas><div class="push"><button id="again" data-a="again">Yeni sifariş</button></div>`}][S.step];
+ $('phone').innerHTML=f();
+ if($('pad')){paint($('pad'),{s:S.ink});bind($('pad'))}
+ document.querySelectorAll('[data-p]').forEach(c=>paint(c,{p:+c.dataset.p}));
+ if($('prev'))paint($('prev'),art());if($('mineC'))paint($('mineC'),get(S.mine).art,get(S.mine))};
+const till=()=>{const o=get(S.sel),st=['Gözləyir','Təsdiqləndi','Rədd edildi'];
+ $('till').innerHTML=`<div class="list">${[...S.orders].reverse().slice(0,6).map(q=>`<button id="o${q.id}" data-a="sel" data-v="${q.id}" aria-pressed="${q.id==S.sel}">№ ${q.id}<span>${st[q.st]}</span></button>`).join('')}</div><div class="job"><h3>№ ${o.id}, masa ${o.table}</h3><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul><p>${o.st==2?'Qaytarıldı':'Onlayn ödənilib'}: <b>${man(o.sum)}</b></p><canvas id="jobC" width="400" height="400" aria-label="Çap olunacaq stiker"></canvas>${o.st==0?`<div class="row"><button class="main" style="flex:2 1 130px;width:auto" id="ok" data-a="ok">Təsdiqlə</button><button id="no" data-a="no" style="flex:1 1 120px">Rədd et, pulu qaytar</button></div>`:o.st==1?`<div class="row"><button id="re" data-a="re">Yenidən çap et</button></div>`:''}</div>`;
+ paint($('jobC'),o.art,o)};
+const draw=()=>{const f=document.activeElement?.id;phone();till();if(f)$(f)?.focus({preventScroll:true})};
+const pulse=(id,c)=>{const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+const print=(o,quiet)=>{S.printed=o.id;paint($('label'),o.art,o);$('stat').textContent='№ '+o.id+' çap olundu';if(!quiet){pulse('w2','go');pulse('out','feed')}};
+const bind=c=>{let cur=0;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100].map(v=>+Math.max(0,Math.min(100,v)).toFixed(1))};
+ c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);cur={w:S.pen,p:[pt(e)]};S.ink=[...S.ink,cur];paint(c,{s:S.ink})};
+ c.onpointermove=e=>{if(!cur)return;cur.p.push(pt(e));paint(c,{s:S.ink})};
+ c.onpointerup=c.onpointercancel=()=>{if(cur){cur=0;draw()}}};
+const act={undo(){S.ink=S.ink.slice(0,-1)},clear(){S.ink=[]},add(v){S.add=S.add.includes(v)?S.add.filter(i=>i!=v):[...S.add,v].sort()},
+ pay(){const o={id:S.next++,table:4,items:[drinks[S.drink][0]+', '+sizes[S.size][0].toLowerCase(),...(S.milk?['Yulaf südü']:[]),...S.add.map(i=>adds[i][0])],sum:total(),art:art(),st:0};S.orders.push(o);S.mine=S.sel=o.id;S.step=3;pulse('w1','go')},
+ ok(){const o=get(S.sel);o.st=1;print(o)},re(){print(get(S.sel))},no(){get(S.sel).st=2},again(){S.step=0;S.ink=[]}};
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=+b.dataset.v;const was=S.step;act[a]?act[a](v):S[a]=v;draw();if(S.step!=was)$('phone').scrollTop=0});
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('cmd').textContent);b.textContent='Kopyalandı'}catch{getSelection().selectAllChildren($('cmd'));b.textContent='Seçildi'}};
+const start=d=>{if(d?.orders)S=d;draw();print(get(S.printed),1)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+document.fonts?.ready.then(()=>{till();print(get(S.printed),1)});
+}
+</script></body></html>
